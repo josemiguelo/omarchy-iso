@@ -15,6 +15,7 @@ OEM_SCRIPTS=()
 OEM_BUNDLE_DIR=""
 REHEARSAL=""
 PRESET=""
+LOCAL_STABLE=""
 while [[ $# -gt 0 ]]; do
   case $1 in
   --arch)
@@ -164,9 +165,17 @@ while [[ $# -gt 0 ]]; do
     REHEARSAL=1
     shift
     ;;
+  # A stable build of a checkout based on a release (the T2 fork): with
+  # --local-source, builds omarchy and omarchy-settings from it under their
+  # release names, takes every other package as published on stable, and
+  # installs on the stable channel. The ISO ends in -local-stable.
+  --stable)
+    LOCAL_STABLE=1
+    shift
+    ;;
   *)
     echo "Unknown option: $1"
-    echo "Usage: $0 [--oem [--oem-config FILE] [--oem-script FILE]...] [--preset CODE] [--no-cache] [--keep-pkg-cache] [--no-boot-offer] [--debug] [--fast] [--edge] [--dev|--rc] [--local-source <omarchy-checkout> <pkgs-checkout> [--rehearsal]]"
+    echo "Usage: $0 [--oem [--oem-config FILE] [--oem-script FILE]...] [--preset CODE] [--no-cache] [--keep-pkg-cache] [--no-boot-offer] [--debug] [--fast] [--edge] [--dev|--rc] [--local-source <omarchy-checkout> <pkgs-checkout> [--rehearsal|--stable]]"
     echo "       $0 --arch aarch64|--snapdragon|--cix [--fast] [--edge|--rc] [--package-dir DIR] [--dev-ssh <pubkey>] [--local-source <omarchy-checkout> <pkgs-checkout>] [...]"
     exit 1
     ;;
@@ -197,6 +206,16 @@ if [[ -n $REHEARSAL ]]; then
   rehearsal_packages="omarchy-settings omarchy"
   [[ ${OMARCHY_ISO_BOOT_LOADER:-systemd-boot} != systemd-boot || ! -d $LOCAL_PKGS_PATH/pkgbuilds/omarchy-boot-systemd ]] || rehearsal_packages+=" omarchy-boot-systemd"
   : "${OMARCHY_LOCAL_PACKAGES:=$rehearsal_packages}"
+fi
+
+if [[ -n $LOCAL_STABLE ]]; then
+  [[ -n $LOCAL_OMARCHY_PATH ]] || { echo "Error: --stable builds from --local-source, which is missing" >&2; exit 1; }
+  [[ -z $REHEARSAL ]] || { echo "Error: --stable and --rehearsal are two different builds" >&2; exit 1; }
+  # build-iso.sh installs the published package names for every ref but
+  # edge, dev and local, so local-stable gets omarchy and omarchy-settings.
+  OMARCHY_ISO_REF=local-stable
+  OMARCHY_MIRROR=stable
+  : "${OMARCHY_LOCAL_PACKAGES:=omarchy-settings omarchy}"
 fi
 
 if [[ -n $LOCAL_OMARCHY_PATH ]]; then
