@@ -266,8 +266,11 @@ else
   pacman --noconfirm -Sy --needed archlinux-keyring
   # Full upgrade, not just -Sy: the pinned container can fall behind the mirror
   # it installs from. A plain -Sy install is then a partial upgrade — new packages
-  # can link against a glibc the container doesn't have yet.
-  pacman --noconfirm -Syu archiso gcc xxhash diffutils jq grub imagemagick terminus-font btrfs-progs python patch "${local_build_packages[@]}"
+  # can link against a glibc the container doesn't have yet. -uu also downgrades:
+  # the container can be ahead of the stable channel's snapshot instead (Arch's
+  # OpenSSL 4 against the snapshot's 3.6 once, which no package set satisfies),
+  # and its tools are meant to be the channel's either way.
+  pacman --noconfirm -Syuu archiso gcc xxhash diffutils jq grub imagemagick terminus-font btrfs-progs python patch "${local_build_packages[@]}"
   # The x86_64 ISO gets a valid GPT, as the aarch64 one has
   # (builder/archiso-valid-gpt.patch says why).
   mkarchiso_command=/tmp/mkarchiso-x86_64
