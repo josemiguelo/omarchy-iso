@@ -4,6 +4,36 @@
 
 The Omarchy ISO is the supported way to install Omarchy on x86_64 and non-Apple aarch64 machines (Apple Silicon Macs install from macOS instead). It boots into the Omarchy Configurator to install a pre-built Arch Linux + Omarchy system, or — on x86_64 — lets you **Just try** Omarchy live without touching any drive.
 
+## This fork: the ISO for T2 Macs
+
+This branch (`t2-kait2en`) builds an Omarchy ISO for Intel Macs with Apple's T2
+chip that installs Omarchy's stock `linux-omarchy` kernel with the T2 drivers
+and apps from [t2-arch-packages](https://github.com/josemiguelo/t2-arch-packages)
+(KaiT2en's, packaged for Arch), instead of upstream's `linux-t2`. It picks
+`linux-omarchy` for the installed system on T2 Macs, trusts that repo's signing
+key and adds the repo to the ISO's pacman configuration. The installer itself
+comes from the [Omarchy fork](https://github.com/josemiguelo/omarchy/tree/t2-kait2en-stable).
+
+No ISO is published; build it (Docker needed, about 45 minutes):
+
+```bash
+git clone -b t2-kait2en-stable https://github.com/josemiguelo/omarchy.git
+git clone -b t2-kait2en https://github.com/josemiguelo/omarchy-iso.git
+git clone https://github.com/omacom/omarchy-pkgs.git
+# the recipes Omarchy 4.6.0 was released with, which the Omarchy fork is based on
+git -C omarchy-pkgs checkout 8c263bce
+cd omarchy-iso
+bin/omarchy-iso-make --local-source ../omarchy ../omarchy-pkgs --stable
+# the ISO lands in release/*-local-stable.iso
+```
+
+What works on the Mac and how to prepare it (keep macOS; Startup Security
+Utility: No Security, booting from external media allowed) is in the
+[t2-arch-packages README](https://github.com/josemiguelo/t2-arch-packages#readme).
+The rest of this README is upstream's.
+
+An independent, personal project; not endorsed by Omarchy or KaiT2en.
+
 ## Get Omarchy
 
 1. [Download the ISO](https://omarchy.org).
