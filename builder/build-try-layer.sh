@@ -752,11 +752,12 @@ driver_layer() { # name, script, lspci line, PCI vendor, device, class
 driver_pids=()
 driver_logs=()
 if [[ -n $pacman_conf && ${OMARCHY_ARCH:-$(uname -m)} == "x86_64" ]]; then
-  driver_layer t2 apple/fix-t2.sh "00:00.0 Non-VGA unclassified device [0000]: Apple Inc. T2 Bridge Controller [106b:1801]" 0x106b 0x1801 0x088000 >"$work/driver-t2.log" 2>&1 &
-  driver_pids+=($!)
-  driver_logs+=("$work/driver-t2.log")
-  try_bg_pids+=($!)
-
+  # No T2 layer in this fork: its fix-t2.sh installs linux-omarchy's T2 drivers
+  # (t2-mac, from [t2-arch-packages]), which can't load in the live session's
+  # linux-t2, and ends with t2-kernel-args, which the stubbed first pass never
+  # installs ("command not found" stopped the build). Try on a T2 Mac runs
+  # omarchy-apply-hardware live as on any machine without a layer
+  # (omarchy-try-hardware); installing is unaffected.
   driver_layer nvidia-open nvidia.sh "01:00.0 VGA compatible controller [0300]: NVIDIA Corporation AD102 [10de:2684]" 0x10de 0x2684 0x030000 >"$work/driver-nvidia-open.log" 2>&1 &
   driver_pids+=($!)
   driver_logs+=("$work/driver-nvidia-open.log")
