@@ -1,16 +1,16 @@
 # shellcheck shell=bash
 # Packages an image must carry. Every image requires its selected kernel and
 # headers so an unpublished kernel fails fast instead of dropping with a
-# warning; an x86_64 image also requires the T2 Mac set that
-# install/hardware/apple/fix-t2.sh installs in one pacman -S, and a --cix
-# image requires vulkan-panfrost for install/hardware/vulkan.sh on Orion's
-# Mali-G720 GPU.
+# warning; an x86_64 image also requires the T2 Mac set that this fork's
+# install/hardware/apple/fix-t2.sh installs (upstream's is linux-t2, its audio
+# config and t2fanrd, which this fork replaces), and a --cix image requires
+# vulkan-panfrost for install/hardware/vulkan.sh on Orion's Mali-G720 GPU.
 x86_64_required_packages=(
-  linux-t2
-  linux-t2-headers
-  apple-t2-audio-config
+  t2-arch-packages-keyring
+  linux-apfs-rw-dkms
+  t2-mac
+  t2-mac-hybrid
   apple-bcm-firmware-fetcher
-  t2fanrd
 )
 cix_required_packages=(
   vulkan-panfrost

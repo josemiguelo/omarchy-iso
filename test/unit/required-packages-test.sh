@@ -19,11 +19,11 @@ check() {
   fi
 }
 
-all=$(printf '%s\n' git linux-omarchy linux-t2 linux-t2-headers apple-t2-audio-config apple-bcm-firmware-fetcher t2fanrd)
+all=$(printf '%s\n' git linux-omarchy t2-arch-packages-keyring linux-apfs-rw-dkms t2-mac t2-mac-hybrid apple-bcm-firmware-fetcher)
 check "x86_64 with every T2 package: nothing missing" "" "$(missing_required_packages x86_64 <<<"$all")"
-check "x86_64 without t2fanrd: t2fanrd missing" "t2fanrd" "$(missing_required_packages x86_64 <<<"$(grep -vx t2fanrd <<<"$all")")"
-check "x86_64 with only a prefix of a name: still missing" "linux-t2" \
-  "$(missing_required_packages x86_64 <<<"$(grep -vx linux-t2 <<<"$all"; echo linux-t2-docs)")"
+check "x86_64 without t2-mac-hybrid: t2-mac-hybrid missing" "t2-mac-hybrid" "$(missing_required_packages x86_64 <<<"$(grep -vx t2-mac-hybrid <<<"$all")")"
+check "x86_64 with only a prefix of a name: still missing" "t2-mac" \
+  "$(missing_required_packages x86_64 <<<"$(grep -vx t2-mac <<<"$all"; echo t2-mac-docs)")"
 check "aarch64 without a kernel arg needs none of the T2 set" "" "$(missing_required_packages aarch64 <<<"git")"
 plain_arm=$(printf '%s\n' git linux-omarchy linux-omarchy-headers)
 check "plain aarch64 with its kernel and headers does not require vulkan-panfrost" "" \
