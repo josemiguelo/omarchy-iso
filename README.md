@@ -20,8 +20,8 @@ No ISO is published; build it (Docker needed, about 45 minutes):
 git clone -b t2-kait2en-stable https://github.com/josemiguelo/omarchy.git
 git clone -b t2-kait2en https://github.com/josemiguelo/omarchy-iso.git
 git clone https://github.com/omacom/omarchy-pkgs.git
-# the recipes Omarchy 4.6.0 was released with, which the Omarchy fork is based on
-git -C omarchy-pkgs checkout 8c263bce
+# the recipes Omarchy 4.6.1 was released with, which the Omarchy fork is based on
+git -C omarchy-pkgs checkout 851a6d29
 cd omarchy-iso
 bin/omarchy-iso-make --local-source ../omarchy ../omarchy-pkgs --stable
 # the ISO lands in release/*-local-stable.iso
